@@ -44,14 +44,10 @@
   background: #2563eb;
 }
 
-/* Dark smart-city styling for OpenStreetMap + Leaflet */
+/* Dark smart-city styling for Leaflet map */
 .leaflet-container {
   background: #070d1f;
   font-family: 'Inter', system-ui, sans-serif;
-}
-
-.draineye-map-tiles {
-  filter: invert(100%) hue-rotate(195deg) brightness(88%) contrast(92%) saturate(75%);
 }
 
 .leaflet-popup-content-wrapper,
