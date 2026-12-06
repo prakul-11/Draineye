@@ -29,7 +29,7 @@ app.use(
           "'self'",
           'data:',
           'blob:',
-          'https://*.basemaps.cartocdn.com',
+          'https://services.arcgisonline.com',
           'https://*.tile.openstreetmap.org',
         ],
         connectSrc: ["'self'"],
