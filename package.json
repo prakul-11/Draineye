@@ -1,0 +1,11 @@
+{
+  "name": "draineye",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm --prefix frontend install --include=dev && npm --prefix frontend run build && npm --prefix backend install",
+    "start": "node backend/src/server.js",
+    "test": "npm --prefix backend test"
+  }
+}

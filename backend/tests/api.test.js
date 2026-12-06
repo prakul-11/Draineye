@@ -41,7 +41,11 @@ function requestApp(method, url, bodyObj = null, token = null) {
       const raw = Buffer.concat(chunks).toString('utf8');
       const sepIdx = raw.indexOf('\r\n\r\n');
       const bodyStr = sepIdx !== -1 ? raw.slice(sepIdx + 4) : raw;
-      resolve({ status: res.statusCode, body: bodyStr ? JSON.parse(bodyStr) : null });
+      try {
+        resolve({ status: res.statusCode, body: bodyStr ? JSON.parse(bodyStr) : null });
+      } catch {
+        resolve({ status: res.statusCode, body: bodyStr });
+      }
       return origEnd(chunk, encoding, cb);
     };
 
@@ -61,6 +65,12 @@ test('GET /api/health returns service status', async () => {
   assert.equal(res.status, 200);
   assert.equal(res.body.ok, true);
   assert.equal(res.body.service, 'draineye-backend');
+});
+
+test('Unknown /api route still returns JSON 404 when frontend dist exists', async () => {
+  const res = await requestApp('GET', '/api/does-not-exist');
+  assert.equal(res.status, 404);
+  assert.equal(res.body.ok, false);
 });
 
 test('Auth register, login, /me, and role guards work end-to-end', async () => {
